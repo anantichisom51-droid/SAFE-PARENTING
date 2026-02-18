@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don't Let The Internet Teach Your Child About Sex — ClarityTalks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF6F0;
+    --warm-white: #FDFAF5;
+    --ink: #1C1714;
+    --ink-soft: #3D3530;
+    --teal: #2A6B6B;
+    --teal-deep: #1D4E4E;
+    --teal-light: #3D8B8B;
+    --terra: #C4714A;
+    --terra-light: #E8956E;
+    --sand: #E8DDD0;
+    --sand-dark: #D4C5B0;
+    --sage: #6B8C7A;
+    --muted: #8A7D72;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--teal-deep);
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    font-family: var(--font-body);
+  }
+  .topbar strong { color: #A8D8C8; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 60px;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--sand);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--teal-deep);
+    letter-spacing: -0.01em;
+  }
+  .nav-logo span { color: var(--terra); }
+  .nav-cta {
+    background: var(--teal);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--teal-deep); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 94vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    padding: 0 60px;
+    background: var(--warm-white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(42,107,107,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(42,107,107,0.08);
+    border: 1px solid rgba(42,107,107,0.2);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before { content: '●'; font-size: 8px; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 4.5vw, 62px);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  .hero h1 .line-teal {
+    color: var(--teal-deep);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin: 24px 0 36px;
+    max-width: 480px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--terra);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(196,113,74,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--terra-light);
+    box-shadow: 0 6px 28px rgba(196,113,74,0.45);
+    transform: translateY(-2px);
+  }
+  .btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .btn-secondary {
+    font-size: 14px;
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--teal-deep); }
+
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--sand);
+  }
+  .hero-trust-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .trust-stars { color: #D4A72C; font-size: 15px; letter-spacing: 2px; }
+
+  /* ── HERO RIGHT / BOOK VISUAL ── */
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 60px 0;
+  }
+
+  .book-stage {
+    position: relative;
+    width: 320px;
+    height: 420px;
+  }
+
+  .book-shadow {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(28,23,20,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .book-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 50px rgba(28,23,20,0.2));
+    animation: float 6s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+  }
+
+  .book-badge {
+    position: absolute;
+    top: 20px;
+    right: -20px;
+    width: 90px;
+    height: 90px;
+    background: var(--teal-deep);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 3;
+    box-shadow: 0 8px 24px rgba(29,78,78,0.4);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .book-badge .price { font-size: 22px; font-weight: 600; font-family: var(--font-display); }
+  .book-badge .label { font-size: 10px; letter-spacing: 0.05em; opacity: 0.8; }
+
+  .book-tag {
+    position: absolute;
+    bottom: 30px;
+    left: -30px;
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    box-shadow: 0 4px 20px rgba(28,23,20,0.08);
+    z-index: 3;
+    max-width: 180px;
+    line-height: 1.4;
+  }
+  .book-tag strong { display: block; color: var(--teal); font-size: 13px; margin-bottom: 3px; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* ── FEAR STRIP ── */
+  .fear-strip {
+    background: var(--teal-deep);
+    color: #fff;
+    padding: 56px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .fear-strip::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 40px;
+    font-size: 280px;
+    font-family: var(--font-display);
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .fear-strip-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .fear-strip h2 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    font-style: italic;
+    color: #E8F4F4;
+  }
+  .fear-strip p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    max-width: 620px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ── RECOGNISE ── */
+  .recognise {
+    padding: 96px 60px;
+    background: var(--cream);
+  }
+  .section-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-tag::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--terra); opacity: 0.5; }
+
+  .recognise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .recognise-left h2 {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .recognise-left h2 em { color: var(--terra); font-style: italic; }
+  .recognise-left p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pain-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    background: var(--warm-white);
+    border-radius: 8px;
+    border-left: 3px solid var(--sand-dark);
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .pain-list li:hover { border-left-color: var(--terra); box-shadow: 0 2px 16px rgba(28,23,20,0.06); }
+  .pain-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside {
+    padding: 96px 60px;
+    background: var(--warm-white);
+  }
+  .inside-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 64px;
+  }
+  .inside-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .inside-header p { font-size: 16px; color: var(--muted); font-weight: 300; }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .module-card {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+    padding: 28px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--sage));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .module-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(28,23,20,0.1); }
+  .module-card:hover::before { opacity: 1; }
+
+  .module-number {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--sand-dark);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .module-card h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .module-card p { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* ── FOR YOU ── */
+  .foryou {
+    padding: 96px 60px;
+    background: var(--cream);
+  }
+  .foryou-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .foryou-header {
+    max-width: 560px;
+    margin-bottom: 56px;
+  }
+  .foryou-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.2vw, 44px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .foryou-header p { font-size: 15.5px; color: var(--muted); font-weight: 300; }
+
+  .foryou-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .foryou-card {
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+    padding: 30px 26px;
+    position: relative;
+  }
+  .foryou-card .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+  .foryou-card h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .foryou-card p { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 96px 60px;
+    background: var(--teal-deep);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .testimonials-header .section-tag { justify-content: center; color: #A8D8C8; }
+  .testimonials-header .section-tag::after { background: #A8D8C8; }
+  .testimonials-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.2vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #E8F4F4;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 28px 26px;
+    backdrop-filter: blur(10px);
+  }
+  .review-stars { color: #D4A72C; font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+  .review-text {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 20px;
+  }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-initials {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(168,216,200,0.2);
+    border: 1px solid rgba(168,216,200,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; color: #A8D8C8;
+  }
+  .review-name { font-size: 13.5px; color: rgba(255,255,255,0.7); font-weight: 400; }
+  .review-role { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+  /* ── DISCOUNT MOMENT ── */
+  .discount-moment {
+    background: var(--warm-white);
+    border-top: 1px solid var(--sand);
+    border-bottom: 1px solid var(--sand);
+    padding: 48px 60px;
+  }
+  .discount-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+  .discount-text h3 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .discount-text p { font-size: 15px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+  .discount-code-box {
+    background: var(--cream);
+    border: 1.5px dashed var(--teal);
+    border-radius: 10px;
+    padding: 18px 28px;
+    text-align: center;
+    min-width: 200px;
+  }
+  .discount-code-box .code {
+    font-family: 'Courier New', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-deep);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .discount-code-box .saving {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .discount-code-box .saving strong { color: var(--terra); }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 112px 60px;
+    background: var(--cream);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(42,107,107,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-inner { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+  .cta-inner .section-tag { justify-content: center; }
+  .cta-inner .section-tag::after { display: none; }
+  .cta-inner h2 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+  .cta-inner h2 em { color: var(--terra); font-style: italic; }
+  .cta-inner p {
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+
+  .price-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .price-original {
+    font-family: var(--font-display);
+    font-size: 28px;
+    text-decoration: line-through;
+    color: var(--sand-dark);
+  }
+  .price-current {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--teal-deep);
+  }
+  .price-tag {
+    background: var(--terra);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .btn-primary-lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--terra);
+    color: #fff;
+    padding: 18px 44px;
+    border-radius: 6px;
+    font-size: 16.5px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: all 0.25s;
+    box-shadow: 0 6px 30px rgba(196,113,74,0.4);
+  }
+  .btn-primary-lg:hover {
+    background: var(--terra-light);
+    box-shadow: 0 10px 40px rgba(196,113,74,0.5);
+    transform: translateY(-3px);
+  }
+
+  .cta-fine {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .cta-fine a { color: var(--teal); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+  /* ── GUARANTEE ── */
+  .guarantee {
+    padding: 60px;
+    background: var(--warm-white);
+    border-top: 1px solid var(--sand);
+  }
+  .guarantee-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .guarantee-icon {
+    width: 64px; height: 64px; flex-shrink: 0;
+    background: rgba(42,107,107,0.08);
+    border: 2px solid rgba(42,107,107,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .guarantee-text h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .guarantee-text p { font-size: 15px; color: var(--muted); font-weight: 300; line-height: 1.75; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+  }
+  .footer-logo span { color: var(--terra-light); }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  footer a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ── FLOATING EBOOK ── */
+  .floating-book {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+  }
+  .floating-book.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .floating-book img {
+    width: 72px;
+    height: auto;
+    border-radius: 5px;
+    filter: drop-shadow(0 8px 24px rgba(28,23,20,0.28));
+    animation: float 5s ease-in-out infinite;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .floating-book img:hover { transform: scale(1.08) translateY(-3px); }
+  .floating-book-label {
+    background: var(--teal-deep);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(29,78,78,0.4);
+  }
+  @media (max-width: 600px) {
+    .floating-book { bottom: 20px; right: 16px; }
+    .floating-book img { width: 58px; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .hero { grid-template-columns: 1fr; padding: 40px 24px 60px; min-height: auto; }
+    .hero-left { padding: 40px 0 0; }
+    .hero-right { display: none; }
+    .fear-strip { padding: 48px 24px; }
+    .recognise { padding: 64px 24px; }
+    .recognise-grid { grid-template-columns: 1fr; gap: 48px; }
+    .inside { padding: 64px 24px; }
+    .modules-grid { grid-template-columns: 1fr; }
+    .foryou { padding: 64px 24px; }
+    .foryou-cards { grid-template-columns: 1fr; }
+    .testimonials { padding: 64px 24px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .discount-moment { padding: 40px 24px; }
+    .discount-inner { grid-template-columns: 1fr; text-align: center; }
+    .cta-section { padding: 72px 24px; }
+    .guarantee { padding: 48px 24px; }
+    .guarantee-inner { flex-direction: column; align-items: center; text-align: center; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  A scripted guide trusted by parents who believe in <strong>calm, honest conversations</strong> with their kids.
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Clarity<span>Talks</span></div>
+  <a href="https://claritytalks.gumroad.com/l/xbwiaf" class="nav-cta" target="_blank">Get the Guide →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">For Parents of Kids 8–17</div>
+    <h1>
+      Don't let the<br>
+      <em>internet</em> teach<br>
+      <span class="line-teal">your child about sex.</span>
+    </h1>
+    <p class="hero-sub">
+      A word-for-word scripted guide that helps you talk calmly about tech, safety, and modern relationships. Even if you've been dreading this conversation for years.
+    </p>
+    <div class="hero-actions">
+      <a href="https://claritytalks.gumroad.com/l/xbwiaf" class="btn-primary" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Start the Conversation for $27
+      </a>
+      <a href="#inside" class="btn-secondary">See what's inside</a>
+    </div>
+    <div class="hero-trust">
+      <div>
+        <div class="trust-stars">★★★★★</div>
+        <div class="hero-trust-text">Loved by 400+ parents<br>30-day satisfaction promise</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="book-stage">
+      <div class="book-shadow"></div>
+      <img
+        src="https://i.imgur.com/h0VNTMX.png"
+        alt="Don't Let The Internet Teach Your Child About Sex — Ebook Cover"
+        class="book-img"
+        onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=\'width:100%;height:100%;background:linear-gradient(135deg,#2A6B6B,#1D4E4E);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#E8F4F4;font-family:Cormorant Garamond,serif;font-size:20px;font-weight:600;line-height:1.4;position:relative;z-index:2;\'>Don\'t Let The Internet Teach Your Child About Sex</div>';"
+      >
+      <div class="book-badge">
+        <span class="price">$27</span>
+        <span class="label">PDF Guide</span>
+      </div>
+      <div class="book-tag">
+        <strong>✦ Scripted & Ready</strong>
+        Word-for-word scripts, no improvising needed
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEAR STRIP -->
+<section class="fear-strip">
+  <div class="fear-strip-inner">
+    <h2>"By age 11, most children have already encountered sexual content online."</h2>
+    <p>
+      The question isn't whether your child will be exposed. It's whether they'll understand it through your voice or through an algorithm that doesn't know your values.
+    </p>
+  </div>
+</section>
+
+<!-- RECOGNISE -->
+<section class="recognise">
+  <div class="recognise-grid">
+    <div class="recognise-left fade-up">
+      <div class="section-tag">Sound familiar?</div>
+      <h2>You keep meaning to<br>have <em>the talk.</em><br>Something always stops you.</h2>
+      <p>It's not laziness. It's not that you don't care. It's that nobody ever taught you how to have this conversation, and getting it wrong feels like a very real risk.</p>
+      <p>So the moment passes. And then another. And your child keeps growing up in a world that's very happy to fill the silence.</p>
+    </div>
+
+    <ul class="pain-list fade-up">
+      <li>
+        <span class="pain-icon">😶</span>
+        <span>You open your mouth and go completely blank. Or worse, you say something that makes you both cringe and the conversation dies immediately.</span>
+      </li>
+      <li>
+        <span class="pain-icon">📱</span>
+        <span>You worry about what they're seeing online but don't know how to bring it up without sounding preachy or out of touch.</span>
+      </li>
+      <li>
+        <span class="pain-icon">🔄</span>
+        <span>You want to be the parent they come to, but every attempt has either ended in silence or embarrassed giggles.</span>
+      </li>
+      <li>
+        <span class="pain-icon">⏰</span>
+        <span>You feel like you've already waited too long and the window is closing, but you're still not sure where to even start.</span>
+      </li>
+      <li>
+        <span class="pain-icon">💬</span>
+        <span>You know the conversation matters deeply. You just need someone to hand you the actual words.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside" id="inside">
+  <div class="inside-header fade-up">
+    <div class="section-tag" style="justify-content:center;">What's inside</div>
+    <h2>Everything you need to<br>finally have this conversation</h2>
+    <p>Six carefully structured sections, each designed to make you feel prepared, not panicked.</p>
+  </div>
+
+  <div class="modules-grid">
+    <div class="module-card fade-up">
+      <div class="module-number">01</div>
+      <h3>Before You Begin</h3>
+      <p>How to set the tone and create a safe space. Scripts for starting the conversation at different ages, from 8 to 16.</p>
+    </div>
+    <div class="module-card fade-up">
+      <div class="module-number">02</div>
+      <h3>Bodies, Puberty & Growing Up</h3>
+      <p>Age-appropriate, shame-free scripts covering physical changes, emotions, and what "normal" looks like.</p>
+    </div>
+    <div class="module-card fade-up">
+      <div class="module-number">03</div>
+      <h3>Sex, Consent & Healthy Relationships</h3>
+      <p>Clear, calm language to talk about sex, intimacy, boundaries, consent, and what a respectful relationship looks like.</p>
+    </div>
+    <div class="module-card fade-up">
+      <div class="module-number">04</div>
+      <h3>The Internet, Pornography & Online Safety</h3>
+      <p>How to address online exposure, pornography, and digital pressure without creating shame or fear.</p>
+    </div>
+    <div class="module-card fade-up">
+      <div class="module-number">05</div>
+      <h3>When They Ask Hard Questions</h3>
+      <p>Ready-made responses for the questions that catch you off guard, so you never have to freeze again.</p>
+    </div>
+    <div class="module-card fade-up">
+      <div class="module-number">06</div>
+      <h3>Keeping the Conversation Going</h3>
+      <p>How to make these talks ongoing and natural, not a one-time lecture that everyone wants to forget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOR YOU -->
+<section class="foryou">
+  <div class="foryou-inner">
+    <div class="foryou-header fade-up">
+      <div class="section-tag">This is for you if</div>
+      <h2>You care enough<br>to do this right.</h2>
+      <p>No judgment for where you're starting from. This guide meets you exactly where you are.</p>
+    </div>
+
+    <div class="foryou-cards">
+      <div class="foryou-card fade-up">
+        <div class="avatar">👩‍👦</div>
+        <h3>The Procrastinating Parent</h3>
+        <p>You've been meaning to have this talk for two years. Your child is growing up fast and you feel behind. This guide helps you start today, confidently.</p>
+      </div>
+      <div class="foryou-card fade-up">
+        <div class="avatar">🛡️</div>
+        <h3>The Protective Parent</h3>
+        <p>You know what's out there online. You want to be the first voice they hear, not a stranger on YouTube. This gives you the language to lead.</p>
+      </div>
+      <div class="foryou-card fade-up">
+        <div class="avatar">💛</div>
+        <h3>The Values-Led Parent</h3>
+        <p>You have specific beliefs about sex, relationships, and dignity. This guide helps you communicate them clearly, lovingly, and without lectures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header fade-up">
+    <div class="section-tag">What parents are saying</div>
+    <h2>Real conversations. Real relief.</h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I read it on a Tuesday and had the conversation with my 12-year-old by Thursday. I used almost the exact words from the guide. She actually thanked me."</p>
+      <div class="review-author">
+        <div class="review-initials">SM</div>
+        <div>
+          <div class="review-name">Sarah M.</div>
+          <div class="review-role">Mom of three, Austin TX</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I'm a single dad. I had absolutely no idea how to do this. This guide made me feel like a competent, caring parent for the first time in a long time."</p>
+      <div class="review-author">
+        <div class="review-initials">DH</div>
+        <div>
+          <div class="review-name">David H.</div>
+          <div class="review-role">Father of a 10-year-old, Columbus OH</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The section on online safety alone was worth it. My daughter came to me two weeks later and told me something she'd seen, because she knew I was safe to talk to."</p>
+      <div class="review-author">
+        <div class="review-initials">JA</div>
+        <div>
+          <div class="review-name">Jennifer A.</div>
+          <div class="review-role">Parent of 11 and 14 year olds, Portland OR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOUNT MOMENT -->
+<section class="discount-moment">
+  <div class="discount-inner">
+    <div class="discount-text">
+      <h3>A small thank-you from ClarityTalks</h3>
+      <p>If you're here because someone you trust referred you, or you've been circling back to this page, this code takes $5 off. No time pressure. Just a quiet discount for thoughtful parents who care enough to look this up.</p>
+    </div>
+    <div class="discount-code-box">
+      <span class="code">CLARITY10</span>
+      <span class="saving">Saves you <strong>$5</strong> at checkout<br>$27 becomes $22</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-tag">Ready when you are</div>
+    <h2>Your child needs<br>your voice. Not <em>the internet's.</em></h2>
+    <p>
+      You don't need to be a therapist or have perfect words. You just need a place to start. This guide is that place: calm, clear, and completely in your hands.
+    </p>
+
+    <div class="price-display">
+      <span class="price-original">$27</span>
+      <span class="price-current">$22</span>
+      <span class="price-tag">with CLARITY10</span>
+    </div>
+
+    <div class="cta-actions">
+      <a href="https://claritytalks.gumroad.com/l/xbwiaf" class="btn-primary-lg" target="_blank">
+        Get the Guide · Instant Download
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <p class="cta-fine">
+        PDF download · Read on any device · <a href="https://claritytalks.gumroad.com/l/xbwiaf" target="_blank">30-day satisfaction guarantee</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee">
+  <div class="guarantee-inner fade-up">
+    <div class="guarantee-icon">🛡️</div>
+    <div class="guarantee-text">
+      <h3>30-Day Satisfaction Promise</h3>
+      <p>If you read this guide and feel it didn't help you have a better, calmer conversation, reach out within 30 days for a full refund, no questions asked. We believe in this resource completely. We want you to feel the same.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Clarity<span>Talks</span></div>
+  <div>© 2025 ClarityTalks. Built for parents who show up.</div>
+  <div><a href="https://claritytalks.gumroad.com/l/xbwiaf" target="_blank">Get the Guide</a></div>
+</footer>
+
+<!-- FLOATING EBOOK -->
+<div class="floating-book" id="floatingBook">
+  <a href="https://claritytalks.gumroad.com/l/xbwiaf" target="_blank">
+    <img
+      src="https://i.imgur.com/h0VNTMX.png"
+      alt="ClarityTalks Ebook"
+      onerror="this.src=''; this.style.display='none'; document.getElementById('floatingBook').style.display='none';"
+    >
+  </a>
+  <span class="floating-book-label">Get the Guide</span>
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  // Show floating book after scrolling
+  const floatingBook = document.getElementById('floatingBook');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      floatingBook.classList.add('show');
+    } else {
+      floatingBook.classList.remove('show');
+    }
+  }, { passive: true });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.modules-grid .module-card, .foryou-cards .foryou-card, .reviews-grid .review-card, .pain-list li').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 100}ms`;
+  });
+</script>
+</body>
+</html>
